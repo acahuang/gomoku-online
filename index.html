@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>五子棋對戰</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="topbar">
+      <div>
+        <h1>五子棋對戰</h1>
+        <p id="statusText">黑子先行，請選擇模式後開始。</p>
+      </div>
+      <div class="scoreboard" aria-label="比分">
+        <span>黑 <strong id="blackScore">0</strong></span>
+        <span>白 <strong id="whiteScore">0</strong></span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="panel" aria-label="遊戲設定">
+        <div class="control-group">
+          <h2>規則</h2>
+          <div class="segmented" role="group" aria-label="規則選擇">
+            <button class="active" data-rule="freestyle" type="button">Free style</button>
+            <button data-rule="renju" type="button">Renju style</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h2>模式</h2>
+          <div class="mode-list" role="group" aria-label="遊戲模式">
+            <button class="active" data-mode="local" type="button">雙人同機</button>
+            <button data-mode="computer" type="button">與電腦對戰</button>
+            <button data-mode="network" type="button">網路模式</button>
+          </div>
+        </div>
+
+        <div class="control-group" id="difficultyGroup">
+          <h2>電腦程度</h2>
+          <select id="difficultySelect" aria-label="電腦程度">
+            <option value="beginner">初級</option>
+            <option value="intermediate">中級</option>
+            <option value="advanced">高級</option>
+            <option value="pro">職業</option>
+          </select>
+        </div>
+
+        <div class="control-group network-box" id="networkBox">
+          <h2>網路房間</h2>
+          <label>
+            房間代碼
+            <input id="roomCode" maxlength="8" placeholder="例如 TAIWAN15">
+          </label>
+          <div class="button-row">
+            <button id="createRoomBtn" type="button">建立</button>
+            <button id="joinRoomBtn" type="button">加入</button>
+          </div>
+          <button id="leaveRoomBtn" class="wide-button secondary" type="button">退出房間</button>
+          <p id="networkHint">目前為前端示範房間，適合接上 WebSocket 後啟用跨裝置對戰。</p>
+        </div>
+
+        <div class="control-group">
+          <h2>操作</h2>
+          <div class="button-row">
+            <button id="restartBtn" type="button">重新開始</button>
+            <button id="undoBtn" type="button">悔棋</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="board-shell" aria-label="棋盤區">
+        <canvas id="board" width="720" height="720" aria-label="15乘15五子棋棋盤"></canvas>
+        <div class="board-win-intro" id="boardWinIntro" aria-hidden="true">
+          <strong>你贏了!!</strong>
+        </div>
+        <div class="rematch-prompt" id="rematchPrompt" aria-hidden="true">
+          <strong>再玩一盤?</strong>
+          <div class="button-row">
+            <button id="rematchYesBtn" type="button">Yes</button>
+            <button id="rematchNoBtn" type="button">No</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel moves-panel" aria-label="棋譜">
+        <h2>棋譜</h2>
+        <ol id="moveList"></ol>
+      </aside>
+    </section>
+  </main>
+
+  <div class="celebration" id="celebration" aria-hidden="true">
+    <div class="stage">
+      <div class="lights"></div>
+      <h2>勝利應援舞！</h2>
+      <div class="cheer-motion" aria-label="真人啦啦隊應援舞動態輪播">
+        <div class="motion-strip"></div>
+        <div class="motion-flash"></div>
+      </div>
+      <p>10 秒後返回棋盤</p>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
